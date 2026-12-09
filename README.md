@@ -2,73 +2,13 @@ This is a collection of command-line tools I wrote to make various repetitive ta
 
 # Tools
 
-* [`barplot.py`](barplot.py): Create a barplot from a list of labels
-  * Reads the list of labels from standard input by default, or a file can be passed vi `-i`
-  * Only include labels, no counts! The script will count them for you!
-    ```
-    Niema
-    Niema
-    Niema
-    Moshiri
-    Moshiri
-    ```
-  * The order of the x-axis will be the order in which each label first appeared in the input
-    * From left to right, the above example will plot "Niema" (with a count of 3) followed by "Moshiri" (with a count of 2)
-  * For help message: `python barplot.py -h`
-* [`boxplots.py`](boxplots.py): Create box plots from data
-  * Reads the data from standard input by default, or a file can be passed via `-i`
-    * The data must be in the JSON (or Python dictionary) format
-  * For help message: `python boxplots.py -h`
 * [`download_m3u8.py`](download_m3u8.py): Download an m3u8 video stream
   * For help message: `python download_m3u8.py -h`
 * [`fasta1ln.py`](fasta1ln.py): Convert a multiline FASTA file to one-line
   * For help message: `python fasta1ln.py -h`
-* [`histogram.py`](histogram.py): Create a histogram from a list of numbers
-  * Reads the list of numbers from standard input by default, or a file can be passed via `-i`
-    * The numbers in the list must be whitespace-delimited
-  * For help message: `python histogram.py -h`
-* [`numlist`](numlist.cpp): Perform various basic tasks on a list of numbers
-  * The list of numbers must be passed in via standard input
-  * Run it without arguments to see the usage message, which contains a list of functions
-  * The list of numbers can be integers or decimals: the tool handles both
-  * The numbers must be delimited by whitespace
-  * If your numbers are *not* delimited by whitespace, you can use `tr` to fix your list. For example:
-    ```bash
-    echo "1,2,3,4,5" | tr ',' ' ' | numlist -sum
-    ```
-  * You can compile it using `make` or as follows:
-    ```bash
-    g++ -Wall -pedantic -O3 -o numlist numlist.cpp
-    ```
-* [`samstats`](samstats.cpp): Compute basic statistics on a SAM file passed in via STDIN
-  * Statistics are printed to STDERR
-  * Also useful for converting from SAM to FASTQ/FASTA extremely quickly
-  * Usage: `samstats [output_format]`
-  * Valid output formats:
-    * `none`: Don't output the SAM file's contents
-    * `fasta`: Output a FASTA file to STDOUT
-    * `fastq`: Output a FASTQ file to STDOUT
-    * `sam`: Output the same exact SAM file to STDOUT
-  * You can compile it using ``make`` or as follows:
-    ```bash
-    g++ -Wall -pedantic -O3 -o samstats samstats.cpp
-    ```
-* [`scatterplot.py`](scatterplot.py): Create a scatterplot from two lists of numbers (x,y)
-  * Reads the list of points from standard input by default, or a file can be passed vi `-i`
-    * Each line should contain a single point in the format `xvalue,yvalue`, e.g.:
-      ```
-      1,10
-      2,9
-      3,8
-      ```
-  * For help message: `python scatterplot.py -h`
 * [`suppress_unifurcations.py`](suppress_unifurcations.py): Suppress unifurcations in a given tree
   * Reads tree with unifurcations from STDIN and writes output tree to STDOUT
   * Usage: `suppress_unifurcations.py < UNRESOLVED.tre > RESOLVED.tre`
-* [`violinplots.py`](violinplots.py): Create violin plots from data
-  * Reads the data from standard input by default, or a file can be passed via `-i`
-    * The data must be in the JSON (or Python dictionary) format
-  * For help message: `python violinplots.py -h`
 
 # Helpful Commands
 
